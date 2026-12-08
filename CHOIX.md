@@ -36,3 +36,31 @@ C:..> curl.exe localhost:8000/health
 {"status":"ok"}
 ```
 
+On peut alors lancer les tests depuis ma machine et cela fonctionne:
+
+```
+C:\...> pytest .\tests\
+
+============================================================
+verdict-api : rapport de tests du 2026-12-08 09:38:28
+API testée : http://localhost:8000
+============================================================
+[SUCCESS] tests/test_api.py::test_health
+[SUCCESS] tests/test_api.py::test_classify_requires_api_key
+[SUCCESS] tests/test_api.py::test_classify_positive
+[SUCCESS] tests/test_api.py::test_classify_negative
+[SUCCESS] tests/test_api.py::test_classify_response_shape
+[SUCCESS] tests/test_api.py::test_batch_preserves_order
+[SUCCESS] tests/test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
+```
+
+
+# A faire : 
+Voir comment sauvegarder les logs  [ici](/Users/miche/.cache/huggingface/fastembed)
+On fait un copy lors de la construction de l'image s'il ne sont pas présent dans mon cache propre. 
+On construit l'image pmultistage avec création d'uv puis build tout simplement 
+
+
+Voir si le test se fait dans la le compose avec un profile mais sinon comment bien l'embarquer ? Ptt faire un github action de la construction et finalement un compose final ! donc compose construction avec le tag qui va bien si ca passe les règles et cela fait tout ! 
