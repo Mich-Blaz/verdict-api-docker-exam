@@ -16,3 +16,5 @@ secrets/*
 
 # Divers
 .DS_Store
+
+.myapikey

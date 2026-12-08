@@ -3,7 +3,7 @@
 
 ### Choix de l'image de base
 
-Pour le premier stage de du build, je développe sur mon pc avec python 3.13, j'ai donc tester l'application et cela à fonctionner sans passer par docker. J'ai alors essayé naïvement de faire fonctionner sur une image lourde et pas optimisée et les dépendances fonctionnait. Mon objectif est d'avoir une image légère donc je me suis orienté vers : [__python:3.13-slim__](https://hub.docker.com/_/python)
+Pour le premier stage de du build, je développe sur mon pc avec python 3.14, j'ai donc tester l'application et cela à fonctionner sans passer par docker. J'ai alors essayé naïvement de faire fonctionner sur une image lourde et pas optimisée et les dépendances fonctionnait. Mon objectif est d'avoir une image légère donc je me suis orienté vers : [__python:3.14-slim__](https://hub.docker.com/_/python)
 
 J'ai testé dans un premeir temps en faisant tourner la base de donnée vectoriel sur un container avec:
 ```{bash}
@@ -64,3 +64,18 @@ On construit l'image pmultistage avec création d'uv puis build tout simplement
 
 
 Voir si le test se fait dans la le compose avec un profile mais sinon comment bien l'embarquer ? Ptt faire un github action de la construction et finalement un compose final ! donc compose construction avec le tag qui va bien si ca passe les règles et cela fait tout ! 
+
+
+## Liste des commandes à lancer
+
+  - docker run --rm -d --name qdrant --network testnet --mount type=volume,src=qdrant-storage,dst=/qdrant/storage qdrant/qdrant:v1.18.2
+
+  Le but ici est juste de lancer qdrant avec un réseau testnet, un montage type volume pour garder les données et on lui donne un nom pour qu'on puisse le retoruver sur le meme network avec dns
+
+   - docker run -it --name verdict --network testnet -e QDRANT_URL=http://qdrant:6333 --mount type=volume,src=hf-cache,dst=/home/appuser/.cache/huggingface -p 8000:8000 --entrypoint bash tes:a 
+
+  On lance ensuite un docker qui vient lancer notre image avant de faire le compose et voir ce qui pourrait fonctionner. Ce que je tiens à préciser c'est que fastembed enregistre le modèle dans /tmp/fastembed. J'ai forcé avec une variable d'environnement et maintenant, une fois que c'est téléchargé une fois, cela va dans le volume hf-cache
+  Il est alors possible de le mettre sur le directory dans __/embedder__ et est copié au bon endroit
+
+
+  
