@@ -16,3 +16,6 @@ build-prebuilt/
 .env
 .env.*
 !.env.example
+
+
+CHOIX.md
