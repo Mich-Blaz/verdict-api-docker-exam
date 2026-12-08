@@ -15,6 +15,24 @@ et puis on lance la commande après avoir synchronisé les dépendances avec __u
 ```
 >$Env:VERDICT_API_KEY="MyKeyTest" 
 >$Env:QDRANT_URL="http://localhost:6333" 
-
->uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+Avec comme outut attendu: 
+```
+C:.../> docker_prod_Exam_BLAZEVIC> uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 
+INFO:     Started server process [6720]
+INFO:     Waiting for application startup.
+INFO verdict Chargement du modele d'embeddings 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'...
+INFO httpx HTTP Request: GET http://localhost:6333/collections "HTTP/1.1 200 OK"
+INFO httpx HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+C:\Users\miche\OneDrive\Documents\liora\docker_prod_Exam_BLAZEVIC\.venv\Lib\site-packages\qdrant_client\qdrant_remote.py:287: UserWarning: Qdrant client version 1.20.0 is incompatible with server version 1.18.2. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+INFO httpx HTTP Request: GET http://localhost:6333/collections/references/exists "HTTP/1.1 200 OK"
+INFO httpx HTTP Request: POST http://localhost:6333/collections/references/points/count "HTTP/1.1 200 OK"
+INFO verdict.classifier Collection deja peuplee (180 exemples) : pas de reindexation.
+INFO verdict verdict-api prete, en ecoute sur le port 8000.
+INFO:     Application startup complete.
+
+C:..> curl.exe localhost:8000/health
+{"status":"ok"}
+```
+
