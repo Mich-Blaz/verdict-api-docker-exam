@@ -1,0 +1,57 @@
+name: verdict-api-builder
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.18.2
+    volumes:
+      - qdrant-storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  verdict-api:
+    build: .
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      VERDICT_EMBED_MODEL: ${VERDICT_EMBED_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      VERDICT_EMBED_DIM: ${VERDICT_EMBED_DIM:-384}
+      VERDICT_NEIGHBORS: ${VERDICT_NEIGHBORS:-7}
+    secrets:
+      - verdict_api_key
+    volumes:
+      - hf-cache:/home/appuser/.cache/huggingface
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  test-api:
+    build:
+      context: ./tests
+      dockerfile: ./Dockerfile.test
+    environment:
+      API_URL: ${API_URL:-http://verdict-api:8000}
+      REPORT_FILE: ${REPORT_FILE:-/app/logs/REPORT_LOGS_TESTS.log}
+    profiles:
+      - run-test
+    secrets:
+      - verdict_api_key
+    depends_on:
+      verdict-api:
+        condition: service_healthy
+
+    volumes:
+      - report-tests:/app/logs
+
+secrets:
+  verdict_api_key:
+    file: ${VERDICT_API_KEY_FILE:-./.myapikey}
+
+
+volumes:
+  qdrant-storage:
+  hf-cache:
+  report-tests:

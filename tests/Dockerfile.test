@@ -1,0 +1,8 @@
+FROM python:3.14-slim
+RUN pip install --no-cache-dir pytest pytest-cov requests
+
+
+WORKDIR /app
+COPY . .
+
+ENTRYPOINT ["pytest", "-v"]

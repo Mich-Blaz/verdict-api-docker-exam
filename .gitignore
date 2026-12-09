@@ -18,3 +18,6 @@ secrets/*
 .DS_Store
 
 .myapikey
+
+*.env
+!example.bo.env

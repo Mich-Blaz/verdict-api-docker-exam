@@ -21,10 +21,13 @@ RUN apt-get update \
 WORKDIR /app
 COPY --from=build --chown=appuser:appuser /app /app
 RUN useradd --create-home --uid 1000 appuser
-COPY ./embedder /home/appuser/.cache/huggingface
 ENV PATH="/app/.venv/bin:$PATH" \
     HF_HOME=/home/appuser/.cache/huggingface \
+    # J'ai ajouter ce FASTEMBED path car cela me paraissait plus pertinent et de forcer à pas mettre dans tmp/...
     FASTEMBED_CACHE_PATH=/home/appuser/.cache/huggingface/fastembed
+# Ici je construis le folde rpour que l'app user ne souit aps refuser d'éccrire dedans!
+RUN mkdir -p /home/appuser/.cache/huggingface/fastembed \
+    && chown -R appuser:appuser /home/appuser/.cache
 USER appuser
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \

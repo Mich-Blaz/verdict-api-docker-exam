@@ -1,0 +1,13 @@
+============================================================
+verdict-api : rapport de tests du 2026-12-09 19:15:35
+API testée : http://verdict-api:8000
+============================================================
+[SUCCESS] test_api.py::test_health
+[SUCCESS] test_api.py::test_classify_requires_api_key
+[SUCCESS] test_api.py::test_classify_positive
+[SUCCESS] test_api.py::test_classify_negative
+[SUCCESS] test_api.py::test_classify_response_shape
+[SUCCESS] test_api.py::test_batch_preserves_order
+[SUCCESS] test_api.py::test_input_validation
+------------------------------------------------------------
+Résumé : 7 réussi(s), 0 échoué(s), 0 ignoré(s)
