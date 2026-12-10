@@ -30,8 +30,7 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: true
-          format: json
-          output: trivy-report.json        
+    
           ### CONTINUER ICI AFAIRE STO MICH  
       - name: Normaliser le namespace en minuscules
         id: ns
