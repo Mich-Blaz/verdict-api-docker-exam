@@ -87,11 +87,11 @@ On vient recupérer les infos pour le garder en dans le registry !!
 
 =>>> Voici des images jsutifiant du bon fonctionnement sur ma machine:
 
-![CI validée](assets\images\ci-passed.png)
+![CI validée](./assets/images/ci-passed.png)
 
 On voit bien le téléchargement dans le repositiries d'image de conteneur dans Github:
 
-![CI validée](assets\images\images-saved.png)
+![CI validée](./assets/images/images-saved.png)
 
 # Remarques : 
 
