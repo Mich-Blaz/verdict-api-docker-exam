@@ -10,7 +10,6 @@ jobs:
     permissions:
       contents: read
       packages: write   # autorise le GITHUB_TOKEN a pousser sur GHCR
-
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
