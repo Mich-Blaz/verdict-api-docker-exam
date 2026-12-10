@@ -15,8 +15,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # second stage: create the final image
 FROM python:3.12-slim-trixie AS final
-RUN apt-get install -y --no-install-recommends curl \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update \
+ && apt-get upgrade -y \
+ && apt-get install -y --no-install-recommends curl \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build --chown=appuser:appuser /app /app
 RUN useradd --create-home --uid 1000 appuser
