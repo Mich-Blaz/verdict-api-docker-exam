@@ -16,19 +16,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Construire l'image
         run: docker build -t verdict-api:ci .
+      - name: Vérifier ou créer .myapikey
+        run: |
+              if [ ! -f .myapikey ]; then
+                echo "testapikey" > .myapikey
+              fi
       - name: Compose qui construit seulement l'image mais ne la consomme pas encore
         run: docker compose --env-file ./env/example.bo.env --profile run-test up --build --abort-on-container-exit --exit-code-from test-api
-#       - name: Extraire le volume
-#         if: always()
-#         run: |
-#           mkdir -p reports
-#           docker run --rm -v verdict-api_test-results:/data -v "$PWD/reports:/out" alpine cp -r /data/. /out/
-# # ICI AUSSI
-#       - name: Arreter la stack de test
-#         if: always()
-#         run: docker compose --profile run-test down -v
-      # Barriere de securite : le scan echoue (et donc la chaine) si une
-      # vulnerabilite HIGH ou CRITICAL est trouvee.
       - name: Scanner l'image avec Trivy
         uses: aquasecurity/trivy-action@master
         with:
