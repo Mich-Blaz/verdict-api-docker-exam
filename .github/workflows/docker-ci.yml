@@ -17,7 +17,7 @@ jobs:
       - name: Construire l'image
         run: docker build -t verdict-api:ci .
       - name: Compose qui construit seulement l'image mais ne la consomme pas encore
-        run: docker compose --env-file ./env/example.bo.env --profile run-test --up --build --abort-on-container-exit --exit-code-from test-api
+        run: docker compose --env-file ./env/example.bo.env --profile run-test up --build --abort-on-container-exit --exit-code-from test-api
 #       - name: Extraire le volume
 #         if: always()
 #         run: |
